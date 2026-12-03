@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>filter + Reduce</title>
+</head>
+<body>
+     <h1>Mira consola</h1>
+     
+     <script>
+          let notas = [4, 6,8,3,9,7];
+
+          let aprobadas = notas.filter(nota => nota >= 5);
+          let suma = aprobadas.reduce((sum, n) => sum + n, 0);
+          let media = suma / aprobadas.length;
+
+          console.log(suma);
+          console.log(media);
+     </script>
+</body>
+</html>

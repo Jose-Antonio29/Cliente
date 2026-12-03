@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Reduce</title>
+</head>
+<body>
+     <h1>Mira consola</h1>
+     
+     <script>
+          let numeros = [1, 2, 3, 4, 5];
+          let suma = numeros.reduce((acum, n) => acum + n, 0);
+          console.log(suma);
+          maxi = numeros.reduce((maximo, n) => Math.max(maximo,n));
+          console.log(maxi);
+          mini = numeros.reduce((minimo, n) => Math.min(minimo,n));
+          console.log(mini);
+     </script>
+</body>
+</html>

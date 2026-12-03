@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Temperaturas</title>
+</head>
+<body>
+     <h1>Mira consola</h1>
+     
+     <script>
+          const temperaturas = [18,20,22,23,25,26,24,21,19,17];
+          const separador = '=======================';
+
+          // Filtrado, temperaturas mayores de 22
+          let may22 = temperaturas.filter(temp => temp > 22);
+          console.log(may22);
+          console.log(separador);
+          
+          // Mapeo, temperaturas con mensaje
+          let mensaje = temperaturas.map(temp => `La temperatura fue de ${temp}ºC`);
+          console.log(mensaje);
+          console.log(separador);
+          
+          // Reducción, temperatura máxima
+          let maxTemp = temperaturas.reduce((maxima, temp) => Math.max(maxima,temp));
+          console.log(maxTemp);
+          console.log(separador);
+          
+          // Media de temperaturas superiores a 22
+          let suma = may22.reduce((sum, temp) => sum + temp, 0);
+          let media = suma / may22.length;
+          console.log(suma);
+          console.log(media);
+     </script>
+</body>
+</html>

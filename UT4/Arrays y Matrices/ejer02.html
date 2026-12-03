@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Ejercicio</title>
+</head>
+<body>
+     <h1>Mira consola</h1>
+     
+     <script>
+          let num = [];
+          for (let i = 0; i < 10; i++) {
+               num.push(i+1);
+          }
+
+          let pares = num.filter(nume => nume%2 == 0);
+          let cuadrados = pares.map(n => n * n);
+          let sumaCuadrados = cuadrados.reduce((suma, n) => suma + n, 0);
+
+          console.log(pares);
+          console.log(cuadrados);
+          console.log(sumaCuadrados);
+     </script>
+</body>
+</html>

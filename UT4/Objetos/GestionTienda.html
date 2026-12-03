@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de productos</title>
+</head>
+<body>
+    <h1>Mira la consola</h1>
+    <script>
+        // Creamos el array de objetos productos
+        const productos = [
+            {nombre: "Teclado mecánico", precio: 35.75, stock: 120},
+            {nombre: "MicroSD", precio: 12, stock: 0},
+            {nombre: "Pilas AAA", precio: 4, stock: 0},
+            {nombre: "Cascos bluetooth", precio: 53.95, stock: 115},
+            {nombre: "Ratón alámbrico", precio: 20, stock: 200},
+            {nombre: "Monitor QHD", precio: 175.89, stock: 50}
+        ];
+
+        // a) Recorremos todos los productos y mostramos su información
+        productos.forEach(p => {
+            console.log("Producto: "+p.nombre+"  /  Precio: "+p.precio+"€  /  Stock: "+p.stock);
+            }
+        );
+
+        // b) Creamos un nuevo array con el nombre del producto y el precio con el IVA aplicado
+        let precios = [];
+        
+        productos.forEach(p => {
+            precioConIva = p.precio + (p.precio*0.21);
+            precios.push({nom: p.nombre, precioIVA: precioConIva.toFixed(2)});
+        });
+        console.log(precios);
+
+        // c) Obtenemos un array con los productos que estén disponibles
+        let disponibles = productos.filter(p => p.stock > 0);
+        console.log(disponibles);
+
+        // d) Obtenemos el valor total del stock de la tienda
+        
+
+    </script>
+</body>
+</html>

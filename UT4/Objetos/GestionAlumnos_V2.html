@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de alumnos</title>
+</head>
+<body>
+    <h1>Mira la consola</h1>
+    <script>
+        // a)
+        // Creamos el array de alumnos
+        const alumnos = [
+            {nombre: "Ana", edad: 20, curso: "2º DAW", notas: [9, 10, 9.5, 10]},
+            {nombre: "Luis", edad: 21, curso: "2º DAW", notas: [7, 8, 7.5, 9]},
+            {nombre: "Ana", edad: 22, curso: "1º DAW", notas: [10, 10, 9.5, 10]}
+        ];
+
+        // Añadimos la función calcularMedia a cada alumno
+        alumnos.forEach(alumno => {
+            alumno.calcularMedia = function() {
+                                        // Para calcular la media usamos reduce() para sumar las notas
+                                        const suma = this.notas.reduce((acum, n) => acum + n, 0);
+                                        return suma / this.notas.length;
+                                    }
+        })
+
+        // b)
+        alumnos.forEach(nom => {
+            const media = nom.calcularMedia();
+            console.log(nom.nombre+" ("+nom.curso+") tiene una media de "+media.toFixed(2));
+        })
+
+        // c)
+        let mejor = alumnos.find(a => a.calcularMedia() >= 9.5);
+        if (mejor) {
+            console.log("\n"+mejor.nombre+" ha obtenido matrícula de honor");
+        } else {
+            console.log("\nNingún alumno ha conseguido matrícula de honor");
+        }
+    </script>
+</body>
+</html>

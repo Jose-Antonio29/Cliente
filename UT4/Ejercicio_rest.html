@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio de Asignación Destructurante</title>
+</head>
+<body>
+    <h1>Mira la consola</h1>
+    <script>
+        // a)
+        function concatenarCadenas(...cadena) {
+            return cadena.reduce((texto, c) => texto=texto+" "+c);
+        }
+
+        console.log(concatenarCadenas("Hola", "me", "llamo", "Pepe"));
+
+        // b)
+        let nums = [5, 10, 15, 20, 25];
+        let [a, b, ...otros] = nums;
+        console.log(a);
+        console.log(b);
+        console.log(otros);
+
+        // c)
+        
+    </script>
+</body>
+</html>

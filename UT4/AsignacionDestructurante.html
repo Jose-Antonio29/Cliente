@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asignación Destructurante</title>
+</head>
+<body>
+    <script>
+        // La Asignación Destructurante sirve para extraer varias propiedades de un objeto o elementos de un array 
+        // o introducir varios parámetros a una función en una sola acción.
+
+        // Para usar la Asignación Destructurante utilizamos el operador 'rest'(...)
+
+        // --- Uso en funciones ---
+
+        // Se utiliza cuando no sabemos cuántos parámetros queremos pasar a una función
+        function sumar(...numeros) {
+            return numeros.reduce((acum, n) => acum+n, 0);
+        }
+
+        console.log(sumar(1, 4, 6));            // 12
+        console.log(sumar(1, 2, 3, 4, 5));      // 15
+
+        // --- Uso en arrays ---
+
+        // Podemos usar 'rest'(...) para guardar los elementos sobrantes en un array
+        let [primero, segundo, ...otros] = [10, 20, 30, 40, 50];
+        console.log(primero);           // 10
+        console.log(segundo);           // 20
+        console.log(otros);             // [30, 40, 50]
+
+        // --- Uso en objetos ---
+    
+        // Lo podemos usar para recoger las propiedades restantes
+        let persona = { nombre: "Ana", edad: 22, ciudad: "Murcia", curso: "DAW" };
+
+        let {nombre, ...resto} = persona;
+        console.log(nombre);            // "Ana"
+
+        // 'rest' creará un nuevo objeto con las propiedades restantes recogidas 
+        console.log(resto);             // { edad: 22, ciudad: "Murcia", curso: "DAW" }
+    </script>
+</body>
+</html>

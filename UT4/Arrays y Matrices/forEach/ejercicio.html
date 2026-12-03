@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>ForEach</title>
+</head>
+<body>
+     <h1>Mira consola</h1>
+     
+     <script>
+          let nombres = ['pepe','jose','lita','rigoberto','luis','alfonso'];
+
+          nombres.forEach(nom => {
+               console.log(`Hola ${nom}, ¿Cómo te va?`);
+          });
+
+          let nombreMayor5 = nombres.find(nom => nom.length > 5);
+          console.log(nombreMayor5);
+     </script>
+</body>
+</html>

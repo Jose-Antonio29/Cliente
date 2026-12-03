@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>ForEach</title>
+</head>
+<body>
+     <h1>Mira consola</h1>
+     
+     <script>
+          let numeros = [8,5,9,6,7];
+
+          function mostrarNota(nota, indice) {
+               console.log("Alumno "+ (indice+1) +": nota "+nota);
+          }
+
+          numeros.forEach(mostrarNota);
+
+          numeros.forEach((nota, indice) => {
+               console.log("Alumno "+ (indice+1) +": nota "+nota);
+          });
+     </script>
+</body>
+</html>

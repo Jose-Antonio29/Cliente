@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplos objetos</title>
+</head>
+<body>
+    <h2>Mira la consola</h2>
+    <script>
+        //--- Maneras de definir objetos ---
+        // Notación literal
+        let coche = {
+            marca: "Toyota",
+            modelo: "Corolla",
+            año: "2005"
+        };
+        let persona = {
+            nombre: "Ana",
+            edad: 20,
+            ciudad: "Murcia"
+        };
+
+        // Notación con new Object()
+        let libro = new Object();
+        libro.autor = "Mark";
+        libro.nombre = "ABC";
+
+
+        //--- Propiedades ---
+        //Acceder a propiedades
+        console.log(persona.nombre);        // 'Ana'
+        console.log(persona["edad"]);       // 20
+
+        console.log(coche.marca);           // "Toyota"
+        console.log(coche["modelo"]);       // "Corolla"
+
+        // Añadir propiedades 
+        coche.color = "rojo";
+        coche["motor"] = "eléctrico";
+        
+        // Modificar propiedades
+        coche.año = 2023;
+
+        // Eliminar propiedades
+        delete coche.color;
+
+
+        // Recorrer propiedades con For in
+        for (let prop in coche) {
+            console.log(prop);
+        }
+
+        // también podemos usar el 'in' para comprobar si una propiedad existe para un objeto
+        console.log(coche.fabricante);      // undefined
+        console.log("fabricante" in coche); // false
+        console.log("marca" in coche);      // true
+
+        //--- Métodos ---
+        coche = {
+            marca: "Toyota",
+            modelo: "Corolla",
+            arrancar: function () {
+                console.log("El coche está arrancando...");
+            }
+        };
+
+        coche.arrancar();
+
+
+        //--- Uso del 'this' ---
+        let alumno = {
+            nombre: "Luis",
+            curso: "2º DAW",
+            presentarse: function () {
+                console.log("Hola, soy "+this.nombre+" y curso "+this.curso);
+            }
+        };
+
+        alumno.presentarse();
+
+        //--- Objetos como colecciones (pueden contener arrays y otros objetos) ---
+        let estudiante = {
+            nombre: "Julia",
+            asignaturas: ["DWEC","DIW","DAW"],
+            direccion: {
+                calle: "Mayor",
+                numero: 12
+            }
+        };
+
+        console.log(estudiante.asignaturas[0]);         // "DWEC"
+        console.log(estudiante.direccion.calle);        // "Mayor"
+    </script>
+</body>
+</html>

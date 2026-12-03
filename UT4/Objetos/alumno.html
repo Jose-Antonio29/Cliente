@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio alumno</title>
+</head>
+<body>
+    <script>
+        let alumno = {
+            nombre: "Mario",
+            edad: 22,
+            curso: "2ºDAW"
+        };
+        console.log(alumno);
+
+        alumno.notaMedia = 7.8;
+        console.log(alumno.notaMedia);
+
+        alumno.curso = "1ºDAW";
+        console.log(alumno.curso);
+
+        alumno.presentarse = function () {
+            console.log("Hola! Me llamo "+this.nombre+".");
+        };
+
+        alumno.presentarse();
+
+    </script>
+</body>
+</html>
