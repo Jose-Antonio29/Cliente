@@ -25,20 +25,46 @@
         );
 
         // b) Creamos un nuevo array con el nombre del producto y el precio con el IVA aplicado
-        let precios = [];
-        
-        productos.forEach(p => {
-            precioConIva = p.precio + (p.precio*0.21);
-            precios.push({nom: p.nombre, precioIVA: precioConIva.toFixed(2)});
+        const productosConIva = productos.map(p => {
+            return {
+                nombre: p.nombre,
+                precioConIVA: p.precio * 1.21
+            };
         });
-        console.log(precios);
+
+        console.log("\nProductos con IVA (21%):\n");
+        console.log(productosConIva);
 
         // c) Obtenemos un array con los productos que estén disponibles
         let disponibles = productos.filter(p => p.stock > 0);
         console.log(disponibles);
 
         // d) Obtenemos el valor total del stock de la tienda
-        
+        const valorTotal = productos.reduce((precioTotal, p) => { return precioTotal + p.precio * p.stock }, 0);
+        console.log("Valor total de la tienda: "+valorTotal.toFixed(2)+"€");
+
+        // e) Buscamos el primer producto cuyo precio sea mayor o igual que 100€
+        const productoPremium = productos.find(p => p.precio >= 100);
+
+        console.log("\nPrimer producto premium (precio >= 100 €):");
+        if (productoPremium) {
+            console.log(`${productoPremium.nombre} - ${productoPremium.precio} €`);
+        } else {
+            console.log("No hay productos premium.");
+        }
+
+        // f) Mostramos los tres productos más caros, ordenados de mayor a menor precio
+
+        // Primero ordenamos los productos según el precio
+        const copiaP = [...productos];
+        copiaP.sort((a, b) => b.precio - a.precio);
+
+        // Guardamos los tres primeros
+        const top3 = copiaP.slice(0,3);
+
+        console.log("\nTop 3 productos más caros:");
+        console.log(top3);
+
 
     </script>
 </body>
