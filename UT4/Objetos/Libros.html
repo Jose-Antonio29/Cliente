@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libros</title>
+</head>
+<body>
+    <h1>Mira la consola</h1>
+    <script>
+        // a) Creamos el array de objetos
+        const libros = [
+            {
+                titulo: "El Quijote",
+                autor: "Miguel de Cervantes",
+                genero: "Novela",
+                paginas: 863,
+                disponible: true
+            },
+            {
+                titulo: "El Hobbit",
+                autor: "J. R. R. Tolkien",
+                genero: "Fantasía",
+                paginas: 310,
+                disponible: false
+            },
+            {
+                titulo: "1984",
+                autor: "George Orwell",
+                genero: "Ciencia ficción",
+                paginas: 328,
+                disponible: true
+            },
+            {
+                titulo: "El principito",
+                autor: "Antoine de Saint-Exupéry",
+                genero: "Fábula",
+                paginas: 96,
+                disponible: true
+            },
+            {
+                titulo: "Drácula",
+                autor: "Bram Stoker",
+                genero: "Terror",
+                paginas: 488,
+                disponible: false
+            },
+            {
+                titulo: "La isla del tesoro",
+                autor: "Robert Louis Stevenson",
+                genero: "Aventuras",
+                paginas: 240,
+                disponible: true
+            }
+        ];
+
+        // b) Añadimos los métodos
+        libros.forEach( l => {
+            l.prestar = function () {
+                if (l.disponible) {
+                    l.disponible = false;
+                    console.log("Se ha realizado el préstamo");
+                } else {
+                    console.log("Este libro no está disponible");
+                }
+            };
+
+            l.devolver = function() {
+                if (!l.disponible) {
+                    l.disponible = true;
+                } else {
+                    console.log("Este libro ya estaba disponible");
+                }
+            };
+        });
+
+        // c) Recorremos el array y mostramos el título, el autor y el estado de cada libro (disponible o prestado)
+        libros.forEach( l => {
+            let mensaje = "Título: "+l.titulo+" / Autor: "+l.autor+" / ";
+
+            if (l.disponible) {
+                mensaje+="Disponible";
+            } else {
+                mensaje+="Prestado";
+            }
+
+            console.log(mensaje);
+        });
+
+        // d) Filtramos y mostramos solo los libros disponibles
+        let disponibles = libros.filter(l => l.disponible == true);
+        console.log(disponibles);
+
+        // e) Creamos un nuevo array que contenga el nombre del libro en mayúsculas y su número de páginas
+        let mapeado = libros.map(l => {
+            return {
+                titulo: l.titulo.toUpperCase(),
+                paginas: l.paginas
+            };
+        });
+        console.log(mapeado);
+
+        // f) Calculamos el número de páginas total de la biblioteca y la media de páginas por libros
+        let total = libros.reduce((acum, l) => { return acum + l.paginas}, 0);
+        let media = total / libros.length;
+        console.log("Total de páginas en la biblioteca: "+total+" / Media de páginas por libro: "+media.toFixed(0));
+
+        // g) Función que recoge el nombre de un libro y devuelve su información
+        function buscarLibro(titulo) {
+            // Comprobamos si el título introducido existe en nuestro array de libros sin tener en cuenta mayúsculas o minúsculas
+            return libros.find( l  => l.titulo.toUpperCase() === titulo.toUpperCase());
+        }
+
+        console.log(buscarLibro("oeoe"));
+
+        // h) 
+        console.log("\n Gestión de préstamos: ");
+        const libroEncontrado = buscarLibro("El Quijote");
+
+        if (libroEncontrado) {
+            // Realizamos el préstamo
+            libroEncontrado.prestar();
+
+            // Intentamos prestar de nuevo el mismo libro
+            libroEncontrado.prestar();
+
+            // Devolvemos el libro
+            libroEncontrado.devolver();
+
+            // Comprobamos su disponibilidad
+            console.log("¿Está disponible?",libroEncontrado.disponible);
+        } else {
+            console.log("No se ha encontrado el libro");
+        }
+
+        // i) Obtenemos los tres libros con mayor número de páginas
+        
+
+
+    </script>
+</body>
+</html>
