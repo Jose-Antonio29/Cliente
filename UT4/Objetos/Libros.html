@@ -134,6 +134,12 @@
         }
 
         // i) Obtenemos los tres libros con mayor número de páginas
+        let orden = libros;
+        orden.sort((a, b) => b.paginas - a.paginas);
+
+        let top3 = orden.splice(0,3);
+
+        console.log(top3);
         
 
 
